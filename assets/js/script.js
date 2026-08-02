@@ -28,8 +28,8 @@
     localStorage.setItem("rafeeqo_lang", lang);
   }
 
-  var savedLang = localStorage.getItem("rafeeqo_lang");
-  if (savedLang) applyLang(savedLang);
+  var savedLang = localStorage.getItem("rafeeqo_lang") || "ur";
+  applyLang(savedLang);
 
   langToggle.addEventListener("click", function () {
     var current = body.classList.contains("show-ur") ? "ur" : "en";
