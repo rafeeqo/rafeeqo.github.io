@@ -162,15 +162,11 @@
         nameUr: card.getAttribute("data-name-ur"),
         price: parseFloat(card.getAttribute("data-price"))
       });
-      var enLabel = btn.querySelector(".lang-en");
-      var urLabel = btn.querySelector(".lang-ur");
-      var prevEn = enLabel.textContent, prevUr = urLabel.textContent;
-      enLabel.textContent = "Added ✓";
-      urLabel.textContent = "شامل ہو گیا ✓";
+      var prevText = btn.textContent;
+      btn.textContent = "Added ✓";
       btn.classList.add("added");
       setTimeout(function () {
-        enLabel.textContent = prevEn;
-        urLabel.textContent = prevUr;
+        btn.textContent = prevText;
         btn.classList.remove("added");
       }, 1200);
       openCart();

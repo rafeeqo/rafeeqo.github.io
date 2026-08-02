@@ -37,6 +37,15 @@ body{
 /* ===================================================================
    Language switching
    =================================================================== */
+/* Elements that must always stay in English, regardless of language toggle
+   (brand name, buttons) — even when the page is set to RTL Urdu mode. */
+.always-en{
+  font-family:var(--font-utility) !important;
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+body.show-ur .brand-name.always-en{ font-family:var(--font-display-en) !important; }
+
 .lang-ur{ display:none; font-family:var(--font-ur); }
 .lang-en{ display:inline; }
 
@@ -221,17 +230,22 @@ body.show-ur .bead-label{ font-family:var(--font-ur); font-size:1rem; }
 }
 .card{
   background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
-  padding:28px 22px; text-align:center; box-shadow:var(--shadow);
-  display:flex; flex-direction:column; align-items:center; gap:10px;
+  padding:20px 22px; text-align:start; box-shadow:var(--shadow);
+  display:flex; flex-direction:row; align-items:center; gap:16px; flex-wrap:wrap;
 }
-.card-icon{ color:var(--green); margin-bottom:6px; }
+.card-icon{ color:var(--green); flex:0 0 auto; }
+.card-icon svg{ width:52px; height:52px; }
+.card-info{ flex:1 1 140px; min-width:140px; }
 .card-title{
-  font-family:var(--font-display-en); font-size:1.05rem; font-weight:600;
-  margin:0; min-height:2.6em; display:flex; align-items:center;
+  font-family:var(--font-display-en); font-size:1.02rem; font-weight:600;
+  margin:0 0 4px;
 }
 .card-price{
   font-family:var(--font-utility); font-weight:700; color:var(--wood);
-  font-size:1.05rem; margin:0 0 6px;
+  font-size:0.98rem; margin:0;
+}
+.btn-add{
+  flex:0 0 auto; width:auto; white-space:nowrap; padding:11px 20px;
 }
 
 /* bead-dot divider between sections — echoes the counting motif */
